@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEFL Academic Reading Practice - Two Articles</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e8f2f2 0%, #d4e6e6 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .app-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: #0F6B6B;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #2a8c8c;
+            font-size: 16px;
+        }
+        
+        /* 计时器样式 */
+        .timer-container {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(15, 107, 107, 0.1);
+            border: 2px solid #0F6B6B;
+            text-align: center;
+            min-width: 180px;
+        }
+        
+        .timer-label {
+            color: #0F6B6B;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .timer-display {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0F6B6B;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .timer-over {
+            color: #e74c3c;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .container {
+            display: flex;
+            width: 100%;
+            min-height: 650px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid #e0eaea;
+        }
+        
+        .email-section {
+            flex: 1;
+            padding: 30px;
+            border-right: 3px dashed #d1eaea;
+            overflow-y: auto;
+            background-color: #F8F8F8;
+            position: relative;
+        }
+        
+        .questions-section {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            background-color: #F8F8F8;
+        }
+        
+        .email-header {
+            background-color: #0F6B6B;
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 2px solid #0d5c5c;
+        }
+        
+        .email-header h1 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .email-body {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            line-height: 1.6;
+            color: #333;
+            font-size: 15px;
+            border: 1px solid #e0eaea;
+        }
+        
+        .email-body p {
+            margin-bottom: 15px;
+        }
+        
+        /* 单题显示样式 */
+        .question-container {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #0F6B6B;
+            border: 1px solid #e0eaea;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .question-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: #0F6B6B;
+            color: white;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        
+        .question-text {
+            flex: 1;
+            padding-top: 5px;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex: 1;
+        }
+        
+        .option {
+            padding: 16px;
+            background-color: #f0f8f8;
+            border: 2px solid #d1eaea;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            background-color: #e8f4f4;
+            border-color: #0F6B6B;
+        }
+        
+        .option.selected {
+            background-color: #e0f0f0;
+            border-color: #0F6B6B;
+        }
+        
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background-color: #2a8c8c;
+            color: white;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: 600;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        
+        .option-text {
+            flex: 1;
+        }
+        
+        .check-btn {
+            background-color: #0F6B6B;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+            border: 2px solid #0d5c5c;
+            display: none; /* 提交后才显示 */
+        }
+        
+        .check-btn.visible {
+            display: block;
+        }
+        
+        .check-btn:hover {
+            background-color: #0d5c5c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(15, 107, 107, 0.2);
+        }
+        
+        .check-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* 题目导航 */
+        .question-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #e0f0f0;
+        }
+        
+        .nav-btn {
+            background-color: #0F6B6B;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid #0d5c5c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-btn:hover:not(:disabled) {
+            background-color: #0d5c5c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(15, 107, 107, 0.2);
+        }
+        
+        .nav-btn:disabled {
+            background-color: #a3c2c2;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            border-color: #8fb3b3;
+        }
+        
+        .question-counter {
+            color: #0F6B6B;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .explanation {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background-color: #f8fcfc;
+            border-radius: 8px;
+            padding: 0 20px;
+            margin-top: 20px;
+            border: 1px solid #e0f0f0;
+        }
+        
+        .explanation.show {
+            max-height: 400px;
+            padding: 20px;
+        }
+        
+        .explanation h4 {
+            color: #0F6B6B;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .explanation p {
+            color: #555;
+            line-height: 1.5;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .explanation-content {
+            display: block;
+        }
+        
+        .explanation-content.chinese {
+            display: none;
+        }
+        
+        .language-switch {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .lang-btn {
+            background-color: #e0f0f0;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #0F6B6B;
+            transition: all 0.2s;
+            border: 1px solid #cce0e0;
+        }
+        
+        .lang-btn:hover {
+            background-color: #d1eaea;
+        }
+        
+        .lang-btn.active {
+            background-color: #0F6B6B;
+            color: white;
+            border-color: #0d5c5c;
+        }
+        
+        .correct-answer {
+            color: #2ecc71;
+            font-weight: 600;
+            margin-top: 5px;
+            padding: 5px 10px;
+            background-color: #e8f7ef;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        
+        .incorrect-answer {
+            color: #e74c3c;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .score-display {
+            text-align: center;
+            padding: 15px;
+            background-color: #f0f8f8;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #0F6B6B;
+            font-size: 17px;
+            border: 1px solid #d1eaea;
+        }
+        
+        /* 新增结果面板样式 */
+        .results-panel {
+            display: none;
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 2px solid #0F6B6B;
+        }
+        
+        .results-panel.show {
+            display: block;
+        }
+        
+        .results-header {
+            color: #0F6B6B;
+            font-size: 24px;
+            margin-bottom: 25px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0f0f0;
+        }
+        
+        .results-summary {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .article-result {
+            background-color: #f0f8f8;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 200px;
+            border: 1px solid #d1eaea;
+        }
+        
+        .article-title {
+            color: #0F6B6B;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .article-score {
+            font-size: 32px;
+            font-weight: 700;
+            color: #0F6B6B;
+            margin: 10px 0;
+        }
+        
+        .article-total {
+            color: #2a8c8c;
+            font-size: 14px;
+        }
+        
+        .submit-btn {
+            background-color: #0F6B6B;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: block;
+            margin: 30px auto 0;
+            border: 2px solid #0d5c5c;
+        }
+        
+        .submit-btn:hover {
+            background-color: #0d5c5c;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(15, 107, 107, 0.2);
+        }
+        
+        .submit-btn:disabled {
+            background-color: #a3c2c2;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            border-color: #8fb3b3;
+        }
+        
+        .completion-notice {
+            text-align: center;
+            color: #e74c3c;
+            font-weight: 600;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fdeded;
+            border-radius: 8px;
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* 文章导航样式 */
+        .article-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 10px 15px;
+            background-color: #f0f8f8;
+            border-radius: 10px;
+            border: 1px solid #d1eaea;
+        }
+        
+        .article-nav-btn {
+            background-color: #0F6B6B;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid #0d5c5c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .article-nav-btn:hover:not(:disabled) {
+            background-color: #0d5c5c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(15, 107, 107, 0.2);
+        }
+        
+        .article-nav-btn:disabled {
+            background-color: #a3c2c2;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            border-color: #8fb3b3;
+        }
+        
+        .article-indicator {
+            color: #0F6B6B;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                min-height: auto;
+            }
+            
+            .email-section, .questions-section {
+                width: 100%;
+                border-right: none;
+                border-bottom: 3px dashed #d1eaea;
+                max-height: 400px;
+            }
+            
+            .timer-container {
+                position: static;
+                margin: 0 auto 20px;
+                width: fit-content;
+            }
+            
+            .results-summary {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        .section-title {
+            color: #0F6B6B;
+            font-size: 20px;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0f0f0;
+        }
+        
+        .feedback-correct {
+            color: #2ecc71;
+            font-weight: 600;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .feedback-incorrect {
+            color: #e74c3c;
+            font-weight: 600;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .highlight {
+            background-color: #e8f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            color: #0F6B6B;
+            font-weight: 500;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .email-body ul, .email-body ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .email-body li {
+            margin-bottom: 8px;
+        }
+        
+        .important-note {
+            background-color: #fff9e6;
+            border-left: 4px solid #ffcc00;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        /* 文章容器样式 */
+        .article-content {
+            display: block;
+        }
+        
+        .article-content.hidden {
+            display: none;
+        }
+        
+        /* 当前文章和题目标识 */
+        .current-question-indicator {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #0F6B6B;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 10;
+        }
+        
+        /* 文章题目分数显示 */
+        .article-score-display {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #f0f8f8;
+            color: #0F6B6B;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 10;
+            border: 1px solid #d1eaea;
+        }
+        
+        /* 提交后的题目反馈 */
+        .question-feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .question-feedback.correct {
+            background-color: #e8f7ef;
+            color: #2ecc71;
+            border: 1px solid #d1e7dd;
+        }
+        
+        .question-feedback.incorrect {
+            background-color: #fdeded;
+            color: #e74c3c;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div class="timer-container">
+                <div class="timer-label">Reading Timer</div>
+                <div class="timer-display" id="timer-display">06:00</div>
+            </div>
+            <h1>📚 TOEFL Academic Reading Practice</h1>
+            <p>Two Articles: Art History & Astronomy</p>
+        </div>
+        
+        <!-- 文章导航 -->
+        <div class="article-navigation">
+            <button class="article-nav-btn" id="prev-article-btn" disabled>
+                ← Previous Article
+            </button>
+            <div class="article-indicator">Article <span id="current-article">1</span> of 2: <span id="article-title">Baroque Art</span></div>
+            <button class="article-nav-btn" id="next-article-btn">
+                Next Article →
+            </button>
+        </div>
+        
+        <div class="container">
+            <!-- 左侧：文章固定显示 -->
+            <div class="email-section">
+                <div class="article-score-display" id="article-score-display">
+                    Score: <span id="current-article-score">0</span>/5
+                </div>
+                <div class="current-question-indicator" id="current-question-indicator">
+                    Question <span id="current-q-num">1</span>/5
+                </div>
+                
+                <!-- 第一篇文章 -->
+                <div class="article-content" id="article-1-content">
+                    <div class="section-title">📚 Academic Article 1: Art History</div>
+                    <div class="email-header">
+                        <h1>The Baroque Period: Drama and Emotion in 17th Century Art</h1>
+                    </div>
+                    
+                    <div class="email-body">
+                        <p>Emerging in early 17th century Europe, the Baroque artistic movement represented a dramatic departure from the restrained classicism of the Renaissance. Characterized by grandeur, emotional intensity, and elaborate ornamentation, Baroque art sought to engage viewers directly through powerful visual narratives. This style originated in Rome as a response to the Protestant Reformation, with the Catholic Church commissioning works that would communicate religious themes with maximum emotional impact.</p>
+                        
+                        <p>The Baroque aesthetic is distinguished by several key features: dramatic use of light and shadow (chiaroscuro), dynamic compositions with diagonal lines, and a strong sense of movement. Artists like Caravaggio pioneered tenebrism—an extreme form of chiaroscuro—creating stark contrasts that heightened emotional tension. In architecture, Gian Lorenzo Bernini's designs for St. Peter's Basilica exemplified the Baroque emphasis on theatricality and spatial complexity.</p>
+                        
+                        <p>Beyond religious contexts, Baroque principles influenced secular art, particularly portraiture and still life. Monarchs across Europe adopted the style to project power and majesty, with Louis XIV's Versailles palace serving as the ultimate expression of Baroque grandeur. The movement eventually spread globally through European colonization, adapting to local contexts in Latin America and Asia.</p>
+                        
+                        <p>While later artistic movements rejected Baroque extravagance, its influence persists in contemporary visual culture, particularly in film and theatrical design where dramatic lighting and emotional storytelling remain central.</p>
+                    </div>
+                </div>
+                
+                <!-- 第二篇文章 -->
+                <div class="article-content hidden" id="article-2-content">
+                    <div class="section-title">📚 Academic Article 2: Astronomy</div>
+                    <div class="email-header">
+                        <h1>Neutron Stars: The Extreme Remnants of Stellar Evolution</h1>
+                    </div>
+                    
+                    <div class="email-body">
+                        <p>Neutron stars represent one of the most extreme and enigmatic objects in the universe, formed when massive stars exhaust their nuclear fuel and undergo catastrophic supernova explosions. These stellar remnants compress approximately 1.4 times the Sun's mass into a sphere only about 20 kilometers in diameter, resulting in densities surpassing that of atomic nuclei. A single teaspoon of neutron star material would weigh approximately one billion tons under Earth's gravity.</p>
+                        
+                        <p>The formation process involves the collapse of a stellar core, where immense gravitational forces overcome electron degeneracy pressure, forcing protons and electrons to merge into neutrons. This creates matter composed almost entirely of neutrons, hence the name "neutron star." Conservation of angular momentum during collapse causes these objects to rotate rapidly, with some completing hundreds of revolutions per second.</p>
+                        
+                        <p>Neutron stars exhibit several remarkable properties. Their intense magnetic fields, trillions of times stronger than Earth's, can accelerate charged particles to produce beams of radiation. When these beams sweep across our line of sight, we observe pulsars—regularly timed pulses of electromagnetic radiation. Some neutron stars in binary systems accrete matter from companion stars, generating X-ray emissions detectable across interstellar distances.</p>
+                        
+                        <p>Studying neutron stars provides crucial insights into fundamental physics, including the behavior of matter under extreme conditions, gravitational waves, and the synthesis of heavy elements during supernovae. They serve as natural laboratories for testing theories of dense matter physics.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 右侧：当前题目显示 -->
+            <div class="questions-section">
+                <div class="section-title">📝 Reading Comprehension Question</div>
+                
+                <!-- 第一篇文章的题目 -->
+                <div class="question-container article-question" id="article1-question-1">
+                    <div class="question-title">
+                        <span class="question-number">1</span>
+                        <div class="question-text">What is the main purpose of the passage?</div>
+                    </div>
+                    
+                    <div class="options-container">
+                        <div class="option" data-question="1" data-article="1" data-option="A">
+                            <span class="option-letter">A</span>
+                            <div class="option-text">To compare Baroque art with Renaissance art in detail</div>
+                        </div>
+                        <div class="option" data-question="1" data-article="1" data-option="B">
+                            <span class="option-letter">B</span>
+                            <div class="option-text">To describe the characteristics and historical context of Baroque art</div>
+                        </div>
+                        <div class="option" data-question="1" data-article="1" data-option="C">
+                            <span class="option-letter">C</span>
+                            <div class="option-text">To argue that Baroque art is superior to other artistic movements</div>
+                        </div>
+                        <div class="option" data-question="1" data-article="1" data-option="D">
+                            <span class="option-letter">D</span>
+                            <div class="option-text">To provide a biography of Caravaggio and Bernini</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 提交前不显示Check Answer按钮 -->
+                    <button class="check-btn" data-question="1" data-article="1" style="display: none;">Show Explanation</button>
+                    
+                    <!-- 题目反馈区域（提交后显示） -->
+                    <div class="question-feedback hidden" id="feedback-article1-1"></div>
+                    
+                    <div class="explanation" id="explanation-article1-1">
+                        <div class="explanation-content english">
+                            <h4>📖 Explanation</h4>
+                            <p>Correct Answer: <span class="correct-answer">B. To describe the characteristics and historical context of Baroque art</span></p>
+                            <p>The passage provides a comprehensive overview of Baroque art, discussing its origins in response to the Protestant Reformation, its key characteristics (chiaroscuro, emotional intensity), major artists, spread through colonization, and lasting influence. This matches option B's description of covering characteristics and historical context.</p>
+                            <p><strong>Key evidence:</strong> The passage systematically addresses Baroque's origins, features, examples, and legacy across all paragraphs.</p>
+                        </div>
+                        
+                        <div class="explanation-content chinese">
+                            <h4>📖 题目解析</h4>
+                            <p>正确答案: <span class="correct-answer">B. 描述巴洛克艺术的特点和历史背景</span></p>
+                            <p>文章全面概述了巴洛克艺术，讨论了它作为对新教改革的回应而起源，其主要特点（明暗对比法、情感强度）、重要艺术家、通过殖民的传播以及持久影响。这与选项B关于涵盖特点和历史背景的描述相符。</p>
+                            <p><strong>关键证据：</strong> 文章系统地论述了巴洛克艺术的起源、特点、例子以及所有段落中的遗产。</p>
+                        </div>
+                        
+                        <div class="language-switch">
+                            <button class="lang-btn active" data-lang="english" data-question="1" data-article="1">English</button>
+                            <button class="lang-btn" data-lang="chinese" data-question="1" data-article="1">中文</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-navigation">
+                        <button class="nav-btn" id="prev-btn-article1-1" disabled>
+                            ← Previous Question
+                        </button>
+                        <div class="question-counter">Question 1 of 5</div>
+                        <button class="nav-btn" id="next-btn-article1-1">
+                            Next Question →
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 第一篇文章的其他题目（初始隐藏） -->
+                <div class="question-container article-question hidden" id="article1-question-2">
+                    <div class="question-title">
+                        <span class="question-number">2</span>
+                        <div class="question-text">According to paragraph 2, all of the following are mentioned as characteristics of Baroque art EXCEPT:</div>
+                    </div>
+                    
+                    <div class="options-container">
+                        <div class="option" data-question="2" data-article="1" data-option="A">
+                            <span class="option-letter">A</span>
+                            <div class="option-text">Dramatic use of light and shadow (chiaroscuro)</div>
+                        </div>
+                        <div class="option" data-question="2" data-article="1" data-option="B">
+                            <span class="option-letter">B</span>
+                            <div class="option-text">Dynamic compositions with diagonal lines</div>
+                        </div>
+                        <div class="option" data-question="2" data-article="1" data-option="C">
+                            <span class="option-letter">C</span>
+                            <div class="option-text">Simple, minimalist designs and structures</div>
+                        </div>
+                        <div class="option" data-question="2" data-article="1" data-option="D">
+                            <span class="option-letter">D</span>
+                            <div class="option-text">A strong sense of movement in artworks</div>
+                        </div>
+                    </div>
+                    
+                    <button class="check-btn" data-question="2" data-article="1" style="display: none;">Show Explanation</button>
+                    
+                    <div class="question-feedback hidden" id="feedback-article1-2"></div>
+                    
+                    <div class="explanation" id="explanation-article1-2">
+                        <div class="explanation-content english">
+                            <h4>📖 Explanation</h4>
+                            <p>Correct Answer: <span class="correct-answer">C. Simple, minimalist designs and structures</span></p>
+                            <p>Paragraph 2 explicitly mentions A ("dramatic use of light and shadow"), B ("dynamic compositions with diagonal lines"), and D ("strong sense of movement"). However, it describes Baroque as having "elaborate ornamentation" and "theatricality" in the previous paragraph, which is the opposite of "simple, minimalist designs."</p>
+                            <p><strong>Key evidence:</strong> Paragraph 2 lists the characteristics, and paragraph 1 describes Baroque as having "elaborate ornamentation."</p>
+                        </div>
+                        
+                        <div class="explanation-content chinese">
+                            <h4>📖 题目解析</h4>
+                            <p>正确答案: <span class="correct-answer">C. 简单、极简主义的设计和结构</span></p>
+                            <p>第2段明确提到了A（"明暗对比法的戏剧性使用"）、B（"带有对角线的动态构图"）和D（"艺术作品中的强烈运动感"）。然而，前一段将巴洛克描述为具有"精细装饰"和"戏剧性"，这与"简单、极简主义的设计"相反。</p>
+                            <p><strong>关键证据：</strong> 第2段列出了这些特点，第1段将巴洛克描述为具有"精细装饰"。</p>
+                        </div>
+                        
+                        <div class="language-switch">
+                            <button class="lang-btn active" data-lang="english" data-question="2" data-article="1">English</button>
+                            <button class="lang-btn" data-lang="chinese" data-question="2" data-article="1">中文</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-navigation">
+                        <button class="nav-btn" id="prev-btn-article1-2">
+                            ← Previous Question
+                        </button>
+                        <div class="question-counter">Question 2 of 5</div>
+                        <button class="nav-btn" id="next-btn-article1-2">
+                            Next Question →
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="question-container article-question hidden" id="article1-question-3">
+                    <div class="question-title">
+                        <span class="question-number">3</span>
+                        <div class="question-text">It can be inferred from the passage that tenebrism was particularly effective for:</div>
+                    </div>
+                    
+                    <div class="options-container">
+                        <div class="option" data-question="3" data-article="1" data-option="A">
+                            <span class="option-letter">A</span>
+                            <div class="option-text">Creating subtle, understated emotional effects</div>
+                        </div>
+                        <div class="option" data-question="3" data-article="1" data-option="B">
+                            <span class="option-letter">B</span>
+                            <div class="option-text">Heightening emotional tension through contrast</div>
+                        </div>
+                        <div class="option" data-question="3" data-article="1" data-option="C">
+                            <span class="option-letter">C</span>
+                            <div class="option-text">Making paintings appear brighter and more cheerful</div>
+                        </div>
+                        <div class="option" data-question="3" data-article="1" data-option="D">
+                            <span class="option-letter">D</span>
+                            <div class="option-text">Simplifying complex religious narratives</div>
+                        </div>
+                    </div>
+                    
+                    <button class="check-btn" data-question="3" data-article="1" style="display: none;">Show Explanation</button>
+                    
+                    <div class="question-feedback hidden" id="feedback-article1-3"></div>
+                    
+                    <div class="explanation" id="explanation-article1-3">
+                        <div class="explanation-content english">
+                            <h4>📖 Explanation</h4>
+                            <p>Correct Answer: <span class="correct-answer">B. Heightening emotional tension through contrast</span></p>
+                            <p>Paragraph 2 states: "Artists like Caravaggio pioneered tenebrism—an extreme form of chiaroscuro—creating stark contrasts that heightened emotional tension." This direct statement supports the inference that tenebrism was effective for increasing emotional tension through contrast.</p>
+                            <p><strong>Key evidence:</strong> The explicit description of tenebrism's purpose in paragraph 2: "creating stark contrasts that heightened emotional tension."</p>
+                        </div>
+                        
+                        <div class="explanation-content chinese">
+                            <h4>📖 题目解析</h4>
+                            <p>正确答案: <span class="correct-answer">B. 通过对比增强情感张力</span></p>
+                            <p>第2段说明："像卡拉瓦乔这样的艺术家开创了暗色调主义——明暗对比法的一种极端形式——创造鲜明的对比，增强了情感张力。"这一直接陈述支持暗色调主义通过对比增强情感张力的推断。</p>
+                            <p><strong>关键证据：</strong> 第2段中对暗色调主义目的的明确描述："创造鲜明的对比，增强了情感张力。"</p>
+                        </div>
+                        
+                        <div class="language-switch">
+                            <button class="lang-btn active" data-lang="english" data-question="3" data-article="1">English</button>
+                            <button class="lang-btn" data-lang="chinese" data-question="3" data-article="1">中文</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-navigation">
+                        <button class="nav-btn" id="prev-btn-article1-3">
+                            ← Previous Question
+                        </button>
+                        <div class="question-counter">Question 3 of 5</div>
+                        <button class="nav-btn" id="next-btn-article1-3">
+                            Next Question →
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="question-container article-question hidden" id="article1-question-4">
+                    <div class="question-title">
+                        <span class="question-number">4</span>
+                        <div class="question-text">The word <span class="highlight">theatricality</span> in paragraph 2 is closest in meaning to:</div>
+                    </div>
+                    
+                    <div class="options-container">
+                        <div class="option" data-question="4" data-article="1" data-option="A">
+                            <span class="option-letter">A</span>
+                            <div class="option-text">Simplicity</div>
+                        </div>
+                        <div class="option" data-question="4" data-article="1" data-option="B">
+                            <span class="option-letter">B</span>
+                            <div class="option-text">Dramatic effect</div>
+                        </div>
+                        <div class="option" data-question="4" data-article="1" data-option="C">
+                            <span class="option-letter">C</span>
+                            <div class="option-text">Practicality</div>
+                        </div>
+                        <div class="option" data-question="4" data-article="1" data-option="D">
+                            <span class="option-letter">D</span>
+                            <div class="option-text">Tradition</div>
+                        </div>
+                    </div>
+                    
+                    <button class="check-btn" data-question="4" data-article="1" style="display: none;">Show Explanation</button>
+                    
+                    <div class="question-feedback hidden" id="feedback-article1-4"></div>
+                    
+                    <div class="explanation" id="explanation-article1-4">
+                        <div class="explanation-content english">
+                            <h4>📖 Explanation</h4>
+                            <p>Correct Answer: <span class="correct-answer">B. Dramatic effect</span></p>
+                            <p>The word "theatricality" refers to exaggerated or dramatic qualities reminiscent of theater. In the context of Baroque architecture, it relates to creating dramatic, impressive visual effects. The passage describes Baroque as having "dramatic use of light and shadow" and seeking "maximum emotional impact," all supporting "dramatic effect" as the closest meaning.</p>
+                            <p><strong>Key evidence:</strong> The surrounding context emphasizes drama, emotion, and visual impact throughout the passage.</p>
+                        </div>
+                        
+                        <div class="explanation-content chinese">
+                            <h4>📖 题目解析</h4>
+                            <p>正确答案: <span class="correct-answer">B. 戏剧效果</span></p>
+                            <p>"theatricality"一词指的是让人联想到剧院的夸张或戏剧性特质。在巴洛克建筑的上下文中，它涉及创造戏剧性、令人印象深刻的视觉效果。文章将巴洛克描述为具有"明暗对比法的戏剧性使用"并寻求"最大情感冲击"，这些都支持"戏剧效果"作为最接近的含义。</p>
+                            <p><strong>关键证据：</strong> 周围的上下文在整个文章中强调戏剧性、情感和视觉冲击。</p>
+                        </div>
+                        
+                        <div class="language-switch">
+                            <button class="lang-btn active" data-lang="english" data-question="4" data-article="1">English</button>
+                            <button class="lang-btn" data-lang="chinese" data-question="4" data-article="1">中文</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-navigation">
+                        <button class="nav-btn" id="prev-btn-article1-4">
+                            ← Previous Question
+                        </button>
+                        <div class="question-counter">Question 4 of 5</div>
+                        <button class="nav-btn" id="next-btn-article1-4">
+                            Next Question →
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="question-container article-question hidden" id="article1-question-5">
+                    <div class="question-title">
+                        <span class="question-number">5</span>
+                        <div class="question-text">According to the passage, what was one way Baroque art spread beyond Europe?</div>
+                    </div>
+                    
+                    <div class="options-container">
+                        <div class="option" data-question="5" data-article="1" data-option="A">
+                            <span class="option-letter">A</span>
+                            <div class="option-text">Through international art competitions in the 18th century</div>
+                        </div>
+                        <div class="option" data-question="5" data-article="1" data-option="B">
+                            <span class="option-letter">B</span>
+                            <div class="option-text">Via European colonization, adapting to local contexts</div>
+                        </div>
+                        <div class="option" data-question="5" data-article="1" data-option="C">
+                            <span class="option-letter">C</span>
+                            <div class="option-text">Through traveling exhibitions organized by museums</div>
+                        </div>
+                        <div class="option" data-question="5" data-article="1" data-option="D">
+                            <span class="option-letter">D</span>
+                            <div class="option-text">By artists voluntarily migrating to teach their techniques</div>
+                        </div>
+                    </div>
+                    
+                    <button class="check-btn" data-question="5" data-article="1" style="display: none;">Show Explanation</button>
+                    
+                    <div class="question-feedback hidden" id="feedback-article1-5"></div>
+                    
+                    <div class="explanation" id="explanation-article1-5">
+                        <div class="explanation-content english">
+                            <h4>📖 Explanation</h4>
+                            <p>Correct Answer: <span class="correct-answer">B. Via European colonization, adapting to local contexts</span></p>
+                            <p>Paragraph 3 explicitly states: "The movement eventually spread globally through European colonization, adapting to local contexts in Latin America and Asia." This directly answers the question about how Baroque art spread beyond Europe.</p>
+                            <p><strong>Key evidence:</strong> The clear statement in paragraph 3 about global spread through colonization.</p>
+                        </div>
+                        
+                        <div class="explanation-content chinese">
+                            <h4>📖 题目解析</h4>
+                            <p>正确答案: <span class="correct-answer">B. 通过欧洲殖民，适应当地环境</span></p>
+                            <p>第3段明确说明："该运动最终通过欧洲殖民在全球传播，适应了拉丁美洲和亚洲的当地环境。"这直接回答了关于巴洛克艺术如何传播到欧洲以外的问题。</p>
+                            <p><strong>关键证据：</strong> 第3段中关于通过殖民进行全球传播的明确陈述。</p>
+                        </div>
+                        
+                        <div class="language-switch">
+                            <button class="lang-btn active" data-lang="english" data-question="5" data-article="1">English</button>
+                            <button class="lang-btn" data-lang="chinese" data-question="5" data-article="1">中文</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-navigation">
+                        <button class="nav-btn" id="prev-btn-article1-5">
+                            ← Previous Question
+                        </button>
+                        <div class="question-counter">Question 5 of 5</div>
+                        <button class="nav-btn" id="next-btn-article1-5" disabled>
+                            Next Question →
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 第二篇文章的题目（初始隐藏） -->
+                <div class="question-container article-question hidden" id="article2-question-1">
+                    <div class="question-title">
+                        <span class="question-number">1</span>
+                        <div class="question-text">Which of the following best summarizes the main idea of the passage?</div>
+                    </div>
+                    
+                    <div class="options-container">
+                        <div class="option" data-question="1" data-article="2" data-option="A">
+                            <span class="option-letter">A</span>
+                            <div class="option-text">Neutron stars are temporary phenomena that quickly disappear after formation</div>
+                        </div>
+                        <div class="option" data-question="1" data-article="2" data-option="B">
+                            <span class="option-letter">B</span>
+                            <div class="option-text">Neutron stars are dense stellar remnants with extreme properties that provide insights into fundamental physics</div>
+                        </div>
+                        <div class="option" data-question="1" data-article="2" data-option="C">
+                            <span class="option-letter">C</span>
+                            <div class="option-text">All stars eventually become neutron stars at the end of their life cycles</div>
+                        </div>
+                        <div class="option" data-question="1" data-article="2" data-option="D">
+                            <span class="option-letter">D</span>
+                            <div class="option-text">Neutron stars are primarily studied for their aesthetic value in astronomical observations</div>
+                        </div>
+                    </div>
+                    
+                    <button class="check-btn" data-question="1" data-article="2" style="display: none;">Show Explanation</button>
+                    
+                    <div class="question-feedback hidden" id="feedback-article2-1"></div>
+                    
+                    <div class="explanation" id="explanation-article2-1">
+                        <div class="explanation-content english">
+                            <h4>📖 Explanation</h4>
+                            <p>Correct Answer: <span class="correct-answer">B. Neutron stars are dense stellar remnants with extreme properties that provide insights into fundamental physics</span></p>
+                            <p>The passage describes neutron stars as dense remnants with extreme properties (density, rotation, magnetic fields) and concludes by stating they "provide crucial insights into fundamental physics." This accurately summarizes the main idea presented throughout the text.</p>
+                            <p><strong>Key evidence:</strong> The passage consistently emphasizes both the extreme properties of neutron stars and their scientific importance for understanding physics.</p>
+                        </div>
+                        
+                        <div class="explanation-content chinese">
+                            <h4>📖 题目解析</h4>
+                            <p>正确答案: <span class="correct-answer">B. 中子星是具有极端性质的致密恒星残骸，为 fundamental physics 提供见解</span></p>
+                            <p>文章将中子星描述为具有极端性质（密度、旋转、磁场）的致密残骸，并总结说明它们"为 fundamental physics 提供 crucial insights"。这准确总结了全文呈现的主要观点。</p>
+                            <p><strong>关键证据：</strong> 文章 consistently 强调中子星的极端性质及其对于理解物理学的科学重要性。</p>
+                        </div>
+                        
+                        <div class="language-switch">
+                            <button class="lang-btn active" data-lang="english" data-question="1" data-article="2">English</button>
+                            <button class="lang-btn" data-lang="chinese" data-question="1" data-article="2">中文</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-navigation">
+                        <button class="nav-btn" id="prev-btn-article2-1" disabled>
+                            ← Previous Question
+                        </button>
+                        <div class="question-counter">Question 1 of 5</div>
+                        <button class="nav-btn" id="next-btn-article2-1">
+                            Next Question →
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="question-container article-question hidden" id="article2-question-2">
+                    <div class="question-title">
+                        <span class="question-number">2</span>
+                        <div class="question-text">According to the passage, all of the following are mentioned as properties of neutron stars EXCEPT:</div>
+                    </div>
+                    
+                    <div class="options-container">
+                        <div class="option" data-question="2" data-article="2" data-option="A">
+                            <span class="option-letter">A</span>
+                            <div class="option-text">Extremely high density surpassing atomic nuclei</div>
+                        </div>
+                        <div class="option" data-question="2" data-article="2" data-option="B">
+                            <span class="option-letter">B</span>
+                            <div class="option-text">Rapid rotation, sometimes hundreds of revolutions per second</div>
+                        </div>
+                        <div class="option" data-question="2" data-article="2" data-option="C">
+                            <span class="option-letter">C</span>
+                            <div class="option-text">Weak magnetic fields similar to Earth's</div>
+                        </div>
+                        <div class="option" data-question="2" data-article="2" data-option="D">
+                            <span class="option-letter">D</span>
+                            <div class="option-text">Intense magnetic fields trillions of times stronger than Earth's</div>
+                        </div>
+                    </div>
+                    
+                    <button class="check-btn" data-question="2" data-article="2" style="display: none;">Show Explanation</button>
+                    
+                    <div class="question-feedback hidden" id="feedback-article2-2"></div>
+                    
+                    <div class="explanation" id="explanation-article2-2">
+                        <div class="explanation-content english">
+                            <h4>📖 Explanation</h4>
+                            <p>Correct Answer: <span class="correct-answer">C. Weak magnetic fields similar to Earth's</span></p>
+                            <p>Paragraph 1 mentions extreme density (A), paragraph 2 mentions rapid rotation (B), and paragraph 3 mentions intense magnetic fields trillions of times stronger than Earth's (D). Option C contradicts the passage, which states neutron stars have "intense magnetic fields, trillions of times stronger than Earth's."</p>
+                            <p><strong>Key evidence:</strong> Paragraph 3 explicitly states neutron stars have magnetic fields "trillions of times stronger than Earth's," making weak fields the exception.</p>
+                        </div>
+                        
+                        <div class="explanation-content chinese">
+                            <h4>📖 题目解析</h4>
+                            <p>正确答案: <span class="correct-answer">C. 与地球类似的 weak magnetic fields</span></p>
+                            <p>第1段提到了 extreme density（A），第2段提到了 rapid rotation（B），第3段提到了 intense magnetic fields trillions of times stronger than Earth's（D）。选项C与文章矛盾，文章说明中子星具有" intense magnetic fields，trillions of times stronger than Earth's"。</p>
+                            <p><strong>关键证据：</strong> 第3段明确说明中子星具有"trillions of times stronger than Earth's"的磁场，使 weak fields 成为例外。</p>
+                        </div>
+                        
+                        <div class="language-switch">
+                            <button class="lang-btn active" data-lang="english" data-question="2" data-article="2">English</button>
+                            <button class="lang-btn" data-lang="chinese" data-question="2" data-article="2">中文</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-navigation">
+                        <button class="nav-btn" id="prev-btn-article2-2">
+                            ← Previous Question
+                        </button>
+                        <div class="question-counter">Question 2 of 5</div>
+                        <button class="nav-btn" id="next-btn-article2-2">
+                            Next Question →
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="question-container article-question hidden" id="article2-question-3">
+                    <div class="question-title">
+                        <span class="question-number">3</span>
+                        <div class="question-text">It can be inferred from paragraph 2 that the rapid rotation of neutron stars results from:</div>
+                    </div>
+                    
+                    <div class="options-container">
+                        <div class="option" data-question="3" data-article="2" data-option="A">
+                            <span class="option-letter">A</span>
+                            <div class="option-text">External forces from nearby stars pushing on them</div>
+                        </div>
+                        <div class="option" data-question="3" data-article="2" data-option="B">
+                            <span class="option-letter">B</span>
+                            <div class="option-text">The conservation of angular momentum during stellar collapse</div>
+                        </div>
+                        <div class="option" data-question="3" data-article="2" data-option="C">
+                            <span class="option-letter">C</span>
+                            <div class="option-text">Deliberate design by astrophysicists studying them</div>
+                        </div>
+                        <div class="option" data-question="3" data-article="2" data-option="D">
+                            <span class="option-letter">D</span>
+                            <div class="option-text">Random variations in magnetic field alignment</div>
+                        </div>
+                    </div>
+                    
+                    <button class="check-btn" data-question="3" data-article="2" style="display: none;">Show Explanation</button>
+                    
+                    <div class="question-feedback hidden" id="feedback-article2-3"></div>
+                    
+                    <div class="explanation" id="explanation-article2-3">
+                        <div class="explanation-content english">
+                            <h4>📖 Explanation</h4>
+                            <p>Correct Answer: <span class="correct-answer">B. The conservation of angular momentum during stellar collapse</span></p>
+                            <p>Paragraph 2 explicitly states: "Conservation of angular momentum during collapse causes these objects to rotate rapidly." This direct statement supports the inference that rapid rotation results from angular momentum conservation during the collapse process.</p>
+                            <p><strong>Key evidence:</strong> The clear cause-and-effect statement in paragraph 2 about conservation of angular momentum causing rapid rotation.</p>
+                        </div>
+                        
+                        <div class="explanation-content chinese">
+                            <h4>📖 题目解析</h4>
+                            <p>正确答案: <span class="correct-answer">B. 恒星坍塌过程中角动量守恒</span></p>
+                            <p>第2段明确说明："坍塌过程中的角动量守恒导致这些物体快速旋转。"这一直接陈述支持快速旋转是由坍塌过程中角动量守恒引起的推断。</p>
+                            <p><strong>关键证据：</strong> 第2段中关于角动量守恒导致快速旋转的明确因果关系陈述。</p>
+                        </div>
+                        
+                        <div class="language-switch">
+                            <button class="lang-btn active" data-lang="english" data-question="3" data-article="2">English</button>
+                            <button class="lang-btn" data-lang="chinese" data-question="3" data-article="2">中文</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-navigation">
+                        <button class="nav-btn" id="prev-btn-article2-3">
+                            ← Previous Question
+                        </button>
+                        <div class="question-counter">Question 3 of 5</div>
+                        <button class="nav-btn" id="next-btn-article2-3">
+                            Next Question →
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="question-container article-question hidden" id="article2-question-4">
+                    <div class="question-title">
+                        <span class="question-number">4</span>
+                        <div class="question-text">The word <span class="highlight">accrete</span> in paragraph 3 is closest in meaning to:</div>
+                    </div>
+                    
+                    <div class="options-container">
+                        <div class="option" data-question="4" data-article="2" data-option="A">
+                            <span class="option-letter">A</span>
+                            <div class="option-text">Repel</div>
+                        </div>
+                        <div class="option" data-question="4" data-article="2" data-option="B">
+                            <span class="option-letter">B</span>
+                            <div class="option-text">Absorb or accumulate</div>
+                        </div>
+                        <div class="option" data-question="4" data-article="2" data-option="C">
+                            <span class="option-letter">C</span>
+                            <div class="option-text">Destroy</div>
+                        </div>
+                        <div class="option" data-question="4" data-article="2" data-option="D">
+                            <span class="option-letter">D</span>
+                            <div class="option-text">Illuminate</div>
+                        </div>
+                    </div>
+                    
+                    <button class="check-btn" data-question="4" data-article="2" style="display: none;">Show Explanation</button>
+                    
+                    <div class="question-feedback hidden" id="feedback-article2-4"></div>
+                    
+                    <div class="explanation" id="explanation-article2-4">
+                        <div class="explanation-content english">
+                            <h4>📖 Explanation</h4>
+                            <p>Correct Answer: <span class="correct-answer">B. Absorb or accumulate</span></p>
+                            <p>In the context of "neutron stars in binary systems accrete matter from companion stars," "accrete" means to gather or accumulate material. The passage describes this process as generating X-ray emissions, which occurs when neutron stars pull in and accumulate matter from nearby stars.</p>
+                            <p><strong>Key evidence:</strong> The astronomical context of neutron stars pulling in material from companion stars to produce emissions.</p>
+                        </div>
+                        
+                        <div class="explanation-content chinese">
+                            <h4>📖 题目解析</h4>
+                            <p>正确答案: <span class="correct-answer">B. 吸收或积累</span></p>
+                            <p>在"双星系统中的中子星从伴星吸积物质"的上下文中，"accrete"意为 gathering 或 accumulating 物质。文章将这一过程描述为产生X射线辐射，当中子星从邻近恒星吸入并积累物质时发生。</p>
+                            <p><strong>关键证据：</strong> 中子星从伴星吸入物质以产生辐射的天文学上下文。</p>
+                        </div>
+                        
+                        <div class="language-switch">
+                            <button class="lang-btn active" data-lang="english" data-question="4" data-article="2">English</button>
+                            <button class="lang-btn" data-lang="chinese" data-question="4" data-article="2">中文</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-navigation">
+                        <button class="nav-btn" id="prev-btn-article2-4">
+                            ← Previous Question
+                        </button>
+                        <div class="question-counter">Question 4 of 5</div>
+                        <button class="nav-btn" id="next-btn-article2-4">
+                            Next Question →
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="question-container article-question hidden" id="article2-question-5">
+                    <div class="question-title">
+                        <span class="question-number">5</span>
+                        <div class="question-text">According to the passage, what makes neutron stars valuable for scientific research?</div>
+                    </div>
+                    
+                    <div class="options-container">
+                        <div class="option" data-question="5" data-article="2" data-option="A">
+                            <span class="option-letter">A</span>
+                            <div class="option-text">Their proximity to Earth makes them easy to study with basic telescopes</div>
+                        </div>
+                        <div class="option" data-question="5" data-article="2" data-option="B">
+                            <span class="option-letter">B</span>
+                            <div class="option-text">They serve as natural laboratories for testing theories of dense matter physics</div>
+                        </div>
+                        <div class="option" data-question="5" data-article="2" data-option="C">
+                            <span class="option-letter">C</span>
+                            <div class="option-text">They are the only astronomical objects that produce visible light</div>
+                        </div>
+                        <div class="option" data-question="5" data-article="2" data-option="D">
+                            <span class="option-letter">D</span>
+                            <div class="option-text">They are predictable and follow simple physical laws unlike other celestial bodies</div>
+                        </div>
+                    </div>
+                    
+                    <button class="check-btn" data-question="5" data-article="2" style="display: none;">Show Explanation</button>
+                    
+                    <div class="question-feedback hidden" id="feedback-article2-5"></div>
+                    
+                    <div class="explanation" id="explanation-article2-5">
+                        <div class="explanation-content english">
+                            <h4>📖 Explanation</h4>
+                            <p>Correct Answer: <span class="correct-answer">B. They serve as natural laboratories for testing theories of dense matter physics</span></p>
+                            <p>The final paragraph explicitly states: "Studying neutron stars provides crucial insights into fundamental physics... They serve as natural laboratories for testing theories of dense matter physics." This directly answers why they are valuable for scientific research.</p>
+                            <p><strong>Key evidence:</strong> The explicit statement in the concluding paragraph about neutron stars serving as natural laboratories.</p>
+                        </div>
+                        
+                        <div class="explanation-content chinese">
+                            <h4>📖 题目解析</h4>
+                            <p>正确答案: <span class="correct-answer">B. 它们作为测试 dense matter physics 理论的天然实验室</span></p>
+                            <p>最后一段明确说明："研究中子星为 fundamental physics 提供 crucial insights...它们作为测试 dense matter physics 理论的天然实验室。"这直接回答了为什么它们对科学研究有价值。</p>
+                            <p><strong>关键证据：</strong> 结论段中关于中子星作为天然实验室的明确陈述。</p>
+                        </div>
+                        
+                        <div class="language-switch">
+                            <button class="lang-btn active" data-lang="english" data-question="5" data-article="2">English</button>
+                            <button class="lang-btn" data-lang="chinese" data-question="5" data-article="2">中文</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-navigation">
+                        <button class="nav-btn" id="prev-btn-article2-5">
+                            ← Previous Question
+                        </button>
+                        <div class="question-counter">Question 5 of 5</div>
+                        <button class="nav-btn" id="next-btn-article2-5" disabled>
+                            Next Question →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 提交按钮和结果面板 -->
+        <div class="completion-notice" id="completion-notice">
+            ⚠️ Please complete all 10 questions before submitting. You have answered <span id="answered-count">0</span> of 10 questions.
+        </div>
+        
+        <button class="submit-btn" id="submit-all-btn" disabled>Submit All Answers</button>
+        
+        <div class="results-panel" id="results-panel">
+            <div class="results-header">📊 Your Results</div>
+            
+            <div class="results-summary">
+                <div class="article-result">
+                    <div class="article-title">Baroque Art Article</div>
+                    <div class="article-score" id="article1-final-score">0</div>
+                    <div class="article-total">out of 5 questions</div>
+                </div>
+                
+                <div class="article-result">
+                    <div class="article-title">Neutron Stars Article</div>
+                    <div class="article-score" id="article2-final-score">0</div>
+                    <div class="article-total">out of 5 questions</div>
+                </div>
+                
+                <div class="article-result">
+                    <div class="article-title">Reading Time</div>
+                    <div class="article-score" id="reading-time">0:00</div>
+                    <div class="article-total">6 minutes allocated</div>
+                </div>
+                
+                <div class="article-result">
+                    <div class="article-title">Overall Accuracy</div>
+                    <div class="article-score" id="accuracy-score">0%</div>
+                    <div class="article-total">of questions correct</div>
+                </div>
+            </div>
+            
+            <div class="score-display">
+                🎯 Your overall performance: <span id="percentage-score">0%</span> (<span id="total-correct">0</span>/10 correct)
+            </div>
+            
+            <div class="important-note">
+                <strong>Note:</strong> You can now view detailed explanations for each question by clicking "Show Explanation" buttons. Use the language buttons to toggle between English and Chinese explanations.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 计时器相关变量
+            const timerDisplay = document.getElementById('timer-display');
+            const submitBtn = document.getElementById('submit-all-btn');
+            const resultsPanel = document.getElementById('results-panel');
+            const completionNotice = document.getElementById('completion-notice');
+            const answeredCountElement = document.getElementById('answered-count');
+            
+            // 文章导航相关变量
+            const prevArticleBtn = document.getElementById('prev-article-btn');
+            const nextArticleBtn = document.getElementById('next-article-btn');
+            const currentArticleElement = document.getElementById('current-article');
+            const articleTitleElement = document.getElementById('article-title');
+            
+            // 左侧文章显示相关
+            const articleScoreDisplay = document.getElementById('article-score-display');
+            const currentArticleScoreElement = document.getElementById('current-article-score');
+            const currentQuestionIndicator = document.getElementById('current-question-indicator');
+            const currentQNumElement = document.getElementById('current-q-num');
+            
+            // 计时器状态
+            let timerStartTime = Date.now();
+            let elapsedSeconds = 0;
+            let isTimerRunning = true;
+            let timerInterval = null;
+            
+            // 文章导航状态
+            let currentArticle = 1;
+            const totalArticles = 2;
+            const articleTitles = {
+                1: "Baroque Art",
+                2: "Neutron Stars"
+            };
+            
+            // 题目导航状态 - 每篇文章独立
+            let currentQuestion = {
+                1: 1,
+                2: 1
+            };
+            const totalQuestions = 5;
+            
+            // 答题状态
+            let answeredQuestions = new Set(); // 存储格式: "article-question" 如 "1-3"
+            let userAnswers = {}; // 存储格式: { "1-3": "A", "2-5": "B" }
+            let scores = {
+                1: 0, // 第一篇文章得分
+                2: 0  // 第二篇文章得分
+            };
+            
+            // 提交状态
+            let isSubmitted = false;
+            
+            // 正确答案
+            const correctAnswers = {
+                1: { // 第一篇文章答案
+                    1: 'B',
+                    2: 'C',
+                    3: 'B',
+                    4: 'B',
+                    5: 'B'
+                },
+                2: { // 第二篇文章答案
+                    1: 'B',
+                    2: 'C',
+                    3: 'B',
+                    4: 'B',
+                    5: 'B'
+                }
+            };
+            
+            // 启动计时器 (6分钟 = 360秒)
+            function startTimer() {
+                // 更新计时器显示
+                function updateTimerDisplay() {
+                    elapsedSeconds = Math.floor((Date.now() - timerStartTime) / 1000);
+                    
+                    if (elapsedSeconds <= 360) { // 6分钟内
+                        const remainingSeconds = 360 - elapsedSeconds;
+                        const remainingMinutes = Math.floor(remainingSeconds / 60);
+                        const remainingSecs = remainingSeconds % 60;
+                        
+                        timerDisplay.textContent = 
+                            `${remainingMinutes.toString().padStart(2, '0')}:${remainingSecs.toString().padStart(2, '0')}`;
+                        timerDisplay.classList.remove('timer-over');
+                    } else {
+                        // 超时显示
+                        const overtimeMinutes = Math.floor((elapsedSeconds - 360) / 60);
+                        const overtimeSeconds = (elapsedSeconds - 360) % 60;
+                        
+                        timerDisplay.textContent = `+${overtimeMinutes}:${overtimeSeconds.toString().padStart(2, '0')}`;
+                        timerDisplay.classList.add('timer-over');
+                    }
+                }
+                
+                // 立即更新一次显示
+                updateTimerDisplay();
+                
+                // 设置定时器每秒更新
+                timerInterval = setInterval(updateTimerDisplay, 1000);
+                isTimerRunning = true;
+            }
+            
+            // 停止计时器
+            function stopTimer() {
+                if (isTimerRunning) {
+                    clearInterval(timerInterval);
+                    isTimerRunning = false;
+                }
+            }
+            
+            // 显示特定文章
+            function showArticle(articleNum) {
+                // 隐藏所有文章内容
+                for (let i = 1; i <= totalArticles; i++) {
+                    document.getElementById(`article-${i}-content`).classList.add('hidden');
+                }
+                
+                // 显示当前文章内容
+                document.getElementById(`article-${articleNum}-content`).classList.remove('hidden');
+                currentArticle = articleNum;
+                
+                // 更新文章导航按钮状态
+                updateArticleNavigationButtons();
+                
+                // 更新当前文章显示
+                currentArticleElement.textContent = articleNum;
+                articleTitleElement.textContent = articleTitles[articleNum];
+                
+                // 更新左侧分数显示
+                currentArticleScoreElement.textContent = scores[articleNum];
+                
+                // 显示当前文章的第一题
+                showQuestion(articleNum, currentQuestion[articleNum]);
+            }
+            
+            // 显示特定文章的特定题目
+            function showQuestion(articleNum, questionNum) {
+                // 隐藏当前文章的所有题目
+                document.querySelectorAll(`.article-question`).forEach(question => {
+                    question.classList.add('hidden');
+                });
+                
+                // 显示当前题目
+                const currentQuestionElement = document.getElementById(`article${articleNum}-question-${questionNum}`);
+                if (currentQuestionElement) {
+                    currentQuestionElement.classList.remove('hidden');
+                }
+                
+                currentQuestion[articleNum] = questionNum;
+                
+                // 更新导航按钮状态
+                updateNavigationButtons(articleNum);
+                
+                // 更新左侧题目标识
+                currentQNumElement.textContent = questionNum;
+                
+                // 如果已提交，显示该题目的反馈
+                if (isSubmitted) {
+                    showQuestionFeedback(articleNum, questionNum);
+                }
+            }
+            
+            // 显示题目反馈（提交后）
+            function showQuestionFeedback(articleNum, questionNum) {
+                const questionKey = `${articleNum}-${questionNum}`;
+                const userAnswer = userAnswers[questionKey];
+                const correctAnswer = correctAnswers[articleNum][questionNum];
+                const isCorrect = userAnswer === correctAnswer;
+                
+                // 获取反馈元素
+                const feedbackElement = document.getElementById(`feedback-article${articleNum}-${questionNum}`);
+                const checkButton = document.querySelector(`.check-btn[data-article="${articleNum}"][data-question="${questionNum}"]`);
+                const options = document.querySelectorAll(`.option[data-article="${articleNum}"][data-question="${questionNum}"]`);
+                
+                if (feedbackElement && checkButton && options.length > 0) {
+                    // 显示反馈
+                    feedbackElement.textContent = isCorrect ? 
+                        '✓ Correct! Well done.' : 
+                        `✗ Incorrect. The correct answer is ${correctAnswer}.`;
+                    feedbackElement.className = isCorrect ? 'question-feedback correct' : 'question-feedback incorrect';
+                    feedbackElement.classList.remove('hidden');
+                    
+                    // 显示Check Answer按钮
+                    checkButton.style.display = 'block';
+                    checkButton.classList.add('visible');
+                    
+                    // 高亮显示正确答案和用户答案
+                    options.forEach(opt => {
+                        const optionLetter = opt.getAttribute('data-option');
+                        
+                        // 高亮显示正确答案
+                        if (optionLetter === correctAnswer) {
+                            opt.style.backgroundColor = '#e8f7ef';
+                            opt.style.borderColor = '#2ecc71';
+                            opt.style.boxShadow = '0 0 0 1px #2ecc71';
+                        }
+                        
+                        // 如果用户选择了错误答案，高亮显示
+                        if (optionLetter === userAnswer && !isCorrect) {
+                            opt.style.backgroundColor = '#fdeded';
+                            opt.style.borderColor = '#e74c3c';
+                        }
+                        
+                        // 禁用点击
+                        opt.style.pointerEvents = 'none';
+                        opt.style.opacity = '0.9';
+                    });
+                }
+            }
+            
+            // 更新文章导航按钮状态
+            function updateArticleNavigationButtons() {
+                // 更新上一篇文章按钮
+                prevArticleBtn.disabled = (currentArticle === 1);
+                
+                // 更新下一篇文章按钮
+                nextArticleBtn.disabled = (currentArticle === totalArticles);
+            }
+            
+            // 更新题目导航按钮状态
+            function updateNavigationButtons(articleNum) {
+                const questionNum = currentQuestion[articleNum];
+                
+                // 更新上一题按钮
+                const prevBtn = document.getElementById(`prev-btn-article${articleNum}-${questionNum}`);
+                if (prevBtn) {
+                    prevBtn.disabled = (questionNum === 1);
+                }
+                
+                // 更新下一题按钮
+                const nextBtn = document.getElementById(`next-btn-article${articleNum}-${questionNum}`);
+                if (nextBtn) {
+                    nextBtn.disabled = (questionNum === totalQuestions);
+                }
+            }
+            
+            // 更新完成状态显示
+            function updateCompletionStatus() {
+                answeredCountElement.textContent = answeredQuestions.size;
+                
+                // 启用/禁用提交按钮
+                if (answeredQuestions.size === totalArticles * totalQuestions) {
+                    submitBtn.disabled = false;
+                    completionNotice.style.display = 'none';
+                } else {
+                    submitBtn.disabled = true;
+                    completionNotice.style.display = 'block';
+                }
+            }
+            
+            // 初始化文章导航事件
+            prevArticleBtn.addEventListener('click', function() {
+                if (currentArticle > 1) {
+                    showArticle(currentArticle - 1);
+                }
+            });
+            
+            nextArticleBtn.addEventListener('click', function() {
+                if (currentArticle < totalArticles) {
+                    showArticle(currentArticle + 1);
+                }
+            });
+            
+            // 初始化题目导航事件
+            for (let articleNum = 1; articleNum <= totalArticles; articleNum++) {
+                for (let i = 1; i <= totalQuestions; i++) {
+                    // 下一题按钮
+                    const nextBtn = document.getElementById(`next-btn-article${articleNum}-${i}`);
+                    if (nextBtn) {
+                        nextBtn.addEventListener('click', function() {
+                            if (currentQuestion[articleNum] < totalQuestions) {
+                                showQuestion(articleNum, currentQuestion[articleNum] + 1);
+                            }
+                        });
+                    }
+                    
+                    // 上一题按钮
+                    const prevBtn = document.getElementById(`prev-btn-article${articleNum}-${i}`);
+                    if (prevBtn) {
+                        prevBtn.addEventListener('click', function() {
+                            if (currentQuestion[articleNum] > 1) {
+                                showQuestion(articleNum, currentQuestion[articleNum] - 1);
+                            }
+                        });
+                    }
+                }
+            }
+            
+            // 选项点击事件
+            const options = document.querySelectorAll('.option[data-article]');
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    // 如果已提交，不允许修改答案
+                    if (isSubmitted) return;
+                    
+                    const articleNum = parseInt(this.getAttribute('data-article'));
+                    const questionNum = parseInt(this.getAttribute('data-question'));
+                    const selectedOption = this.getAttribute('data-option');
+                    const questionKey = `${articleNum}-${questionNum}`;
+                    
+                    // 移除同一问题下其他选项的选中状态
+                    document.querySelectorAll(`.option[data-article="${articleNum}"][data-question="${questionNum}"]`).forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // 选中当前选项
+                    this.classList.add('selected');
+                    
+                    // 保存用户答案
+                    userAnswers[questionKey] = selectedOption;
+                    
+                    // 如果这是首次回答该问题，添加到已回答集合
+                    if (!answeredQuestions.has(questionKey)) {
+                        answeredQuestions.add(questionKey);
+                        updateCompletionStatus();
+                    }
+                });
+            });
+            
+            // Check Answer按钮事件（提交后才显示）
+            const checkButtons = document.querySelectorAll('.check-btn[data-article]');
+            checkButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 只在提交后才能使用
+                    if (!isSubmitted) return;
+                    
+                    const articleNum = parseInt(this.getAttribute('data-article'));
+                    const questionNum = parseInt(this.getAttribute('data-question'));
+                    const explanation = document.getElementById(`explanation-article${articleNum}-${questionNum}`);
+                    
+                    // 切换解析显示
+                    explanation.classList.toggle('show');
+                    
+                    // 更新按钮文本
+                    this.textContent = explanation.classList.contains('show') ? 
+                        'Hide Explanation' : 'Show Explanation';
+                });
+            });
+            
+            // 语言切换按钮事件
+            const langButtons = document.querySelectorAll('.lang-btn[data-article]');
+            langButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 只在提交后才能使用
+                    if (!isSubmitted) return;
+                    
+                    const articleNum = this.getAttribute('data-article');
+                    const questionNum = this.getAttribute('data-question');
+                    const lang = this.getAttribute('data-lang');
+                    
+                    // 更新按钮激活状态
+                    document.querySelectorAll(`.lang-btn[data-article="${articleNum}"][data-question="${questionNum}"]`).forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // 切换对应语言的解析内容
+                    const explanationDiv = document.getElementById(`explanation-article${articleNum}-${questionNum}`);
+                    const englishContent = explanationDiv.querySelector('.explanation-content.english');
+                    const chineseContent = explanationDiv.querySelector('.explanation-content.chinese');
+                    
+                    if (lang === 'english') {
+                        englishContent.style.display = 'block';
+                        chineseContent.style.display = 'none';
+                    } else {
+                        englishContent.style.display = 'none';
+                        chineseContent.style.display = 'block';
+                    }
+                });
+            });
+            
+            // 提交所有答案按钮
+            submitBtn.addEventListener('click', function() {
+                // 停止计时器
+                stopTimer();
+                
+                // 标记为已提交
+                isSubmitted = true;
+                
+                // 计算分数
+                for (let articleNum = 1; articleNum <= totalArticles; articleNum++) {
+                    scores[articleNum] = 0;
+                    for (let questionNum = 1; questionNum <= totalQuestions; questionNum++) {
+                        const questionKey = `${articleNum}-${questionNum}`;
+                        if (userAnswers[questionKey] === correctAnswers[articleNum][questionNum]) {
+                            scores[articleNum]++;
+                        }
+                    }
+                }
+                
+                // 计算阅读时间
+                const minutes = Math.floor(elapsedSeconds / 60);
+                const seconds = elapsedSeconds % 60;
+                const readingTime = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                // 计算总分数
+                const totalScore = scores[1] + scores[2];
+                const totalQuestionsCount = totalArticles * totalQuestions;
+                const accuracy = Math.round((totalScore / totalQuestionsCount) * 100);
+                
+                // 更新结果显示
+                document.getElementById('article1-final-score').textContent = scores[1];
+                document.getElementById('article2-final-score').textContent = scores[2];
+                document.getElementById('reading-time').textContent = readingTime;
+                document.getElementById('accuracy-score').textContent = `${accuracy}%`;
+                document.getElementById('percentage-score').textContent = `${accuracy}%`;
+                document.getElementById('total-correct').textContent = totalScore;
+                
+                // 显示当前题目的反馈
+                showQuestionFeedback(currentArticle, currentQuestion[currentArticle]);
+                
+                // 显示结果面板
+                resultsPanel.classList.add('show');
+                
+                // 滚动到结果面板
+                resultsPanel.scrollIntoView({ behavior: 'smooth' });
+                
+                // 禁用提交按钮
+                this.disabled = true;
+                this.textContent = 'Submitted ✓';
+                
+                // 禁用所有选项的点击
+                document.querySelectorAll('.option[data-article]').forEach(option => {
+                    option.style.pointerEvents = 'none';
+                });
+            });
+            
+            // 初始化：启动计时器和显示第一篇文章
+            startTimer();
+            showArticle(1);
+            updateCompletionStatus();
+        });
+    </script>
+</body>
+</html>
